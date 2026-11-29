@@ -1,0 +1,334 @@
+{
+    "per_state": [
+        {
+            "state": "dadra and nagar haveli and daman and diu",
+            "n": 40,
+            "positive_rate": 0.0,
+            "lr_accuracy": 1.0,
+            "persistence_accuracy": 1.0
+        },
+        {
+            "state": "lakshadweep",
+            "n": 40,
+            "positive_rate": 0.05,
+            "lr_accuracy": 0.95,
+            "persistence_accuracy": 0.95
+        },
+        {
+            "state": "ladakh",
+            "n": 40,
+            "positive_rate": 0.125,
+            "lr_accuracy": 0.875,
+            "persistence_accuracy": 0.8
+        },
+        {
+            "state": "sikkim",
+            "n": 40,
+            "positive_rate": 0.2,
+            "lr_accuracy": 0.8,
+            "persistence_accuracy": 0.675
+        },
+        {
+            "state": "mizoram",
+            "n": 40,
+            "positive_rate": 0.4,
+            "lr_accuracy": 0.5,
+            "persistence_accuracy": 0.525
+        },
+        {
+            "state": "nagaland",
+            "n": 40,
+            "positive_rate": 0.525,
+            "lr_accuracy": 0.375,
+            "persistence_accuracy": 0.375
+        },
+        {
+            "state": "andaman and nicobar islands",
+            "n": 40,
+            "positive_rate": 0.6,
+            "lr_accuracy": 0.5,
+            "persistence_accuracy": 0.6
+        },
+        {
+            "state": "arunachal pradesh",
+            "n": 40,
+            "positive_rate": 0.7,
+            "lr_accuracy": 0.7,
+            "persistence_accuracy": 0.625
+        },
+        {
+            "state": "chhattisgarh",
+            "n": 40,
+            "positive_rate": 0.725,
+            "lr_accuracy": 0.7,
+            "persistence_accuracy": 0.6
+        },
+        {
+            "state": "meghalaya",
+            "n": 40,
+            "positive_rate": 0.75,
+            "lr_accuracy": 0.75,
+            "persistence_accuracy": 0.6
+        },
+        {
+            "state": "puducherry",
+            "n": 40,
+            "positive_rate": 0.825,
+            "lr_accuracy": 0.825,
+            "persistence_accuracy": 0.75
+        },
+        {
+            "state": "bihar",
+            "n": 40,
+            "positive_rate": 0.85,
+            "lr_accuracy": 0.85,
+            "persistence_accuracy": 0.75
+        },
+        {
+            "state": "gujarat",
+            "n": 40,
+            "positive_rate": 0.9,
+            "lr_accuracy": 0.9,
+            "persistence_accuracy": 0.85
+        },
+        {
+            "state": "chandigarh",
+            "n": 40,
+            "positive_rate": 0.925,
+            "lr_accuracy": 0.925,
+            "persistence_accuracy": 0.925
+        },
+        {
+            "state": "goa",
+            "n": 40,
+            "positive_rate": 0.925,
+            "lr_accuracy": 0.925,
+            "persistence_accuracy": 0.85
+        },
+        {
+            "state": "himachal pradesh",
+            "n": 40,
+            "positive_rate": 0.95,
+            "lr_accuracy": 0.95,
+            "persistence_accuracy": 0.9
+        },
+        {
+            "state": "rajasthan",
+            "n": 40,
+            "positive_rate": 0.95,
+            "lr_accuracy": 0.95,
+            "persistence_accuracy": 0.9
+        },
+        {
+            "state": "odisha",
+            "n": 40,
+            "positive_rate": 0.975,
+            "lr_accuracy": 0.975,
+            "persistence_accuracy": 0.95
+        },
+        {
+            "state": "jharkhand",
+            "n": 40,
+            "positive_rate": 0.975,
+            "lr_accuracy": 0.975,
+            "persistence_accuracy": 0.95
+        },
+        {
+            "state": "uttarakhand",
+            "n": 40,
+            "positive_rate": 0.975,
+            "lr_accuracy": 0.975,
+            "persistence_accuracy": 0.95
+        },
+        {
+            "state": "tamil nadu",
+            "n": 40,
+            "positive_rate": 1.0,
+            "lr_accuracy": 1.0,
+            "persistence_accuracy": 1.0
+        },
+        {
+            "state": "punjab",
+            "n": 40,
+            "positive_rate": 1.0,
+            "lr_accuracy": 1.0,
+            "persistence_accuracy": 1.0
+        },
+        {
+            "state": "telangana",
+            "n": 40,
+            "positive_rate": 1.0,
+            "lr_accuracy": 1.0,
+            "persistence_accuracy": 1.0
+        },
+        {
+            "state": "tripura",
+            "n": 40,
+            "positive_rate": 1.0,
+            "lr_accuracy": 1.0,
+            "persistence_accuracy": 1.0
+        },
+        {
+            "state": "uttar pradesh",
+            "n": 40,
+            "positive_rate": 1.0,
+            "lr_accuracy": 1.0,
+            "persistence_accuracy": 1.0
+        },
+        {
+            "state": "andhra pradesh",
+            "n": 40,
+            "positive_rate": 1.0,
+            "lr_accuracy": 1.0,
+            "persistence_accuracy": 1.0
+        },
+        {
+            "state": "manipur",
+            "n": 40,
+            "positive_rate": 1.0,
+            "lr_accuracy": 1.0,
+            "persistence_accuracy": 1.0
+        },
+        {
+            "state": "maharashtra",
+            "n": 40,
+            "positive_rate": 1.0,
+            "lr_accuracy": 1.0,
+            "persistence_accuracy": 1.0
+        },
+        {
+            "state": "madhya pradesh",
+            "n": 40,
+            "positive_rate": 1.0,
+            "lr_accuracy": 1.0,
+            "persistence_accuracy": 1.0
+        },
+        {
+            "state": "kerala",
+            "n": 40,
+            "positive_rate": 1.0,
+            "lr_accuracy": 1.0,
+            "persistence_accuracy": 1.0
+        },
+        {
+            "state": "karnataka",
+            "n": 40,
+            "positive_rate": 1.0,
+            "lr_accuracy": 1.0,
+            "persistence_accuracy": 1.0
+        },
+        {
+            "state": "jammu & kashmir",
+            "n": 40,
+            "positive_rate": 1.0,
+            "lr_accuracy": 1.0,
+            "persistence_accuracy": 1.0
+        },
+        {
+            "state": "haryana",
+            "n": 40,
+            "positive_rate": 1.0,
+            "lr_accuracy": 1.0,
+            "persistence_accuracy": 1.0
+        },
+        {
+            "state": "delhi",
+            "n": 40,
+            "positive_rate": 1.0,
+            "lr_accuracy": 1.0,
+            "persistence_accuracy": 1.0
+        },
+        {
+            "state": "assam",
+            "n": 40,
+            "positive_rate": 1.0,
+            "lr_accuracy": 1.0,
+            "persistence_accuracy": 1.0
+        },
+        {
+            "state": "west bengal",
+            "n": 40,
+            "positive_rate": 1.0,
+            "lr_accuracy": 1.0,
+            "persistence_accuracy": 1.0
+        }
+    ],
+    "per_quarter": {
+        "Q1": {
+            "n": 36,
+            "positive_rate": 0.8611111111111112,
+            "lr_f1": 0.967741935483871,
+            "lr_pr_auc": 0.9957637368880595,
+            "persistence_f1": 0.96875
+        },
+        "Q2": {
+            "n": 468,
+            "positive_rate": 0.7991452991452992,
+            "lr_f1": 0.9387222946544981,
+            "lr_pr_auc": 0.9782419181341633,
+            "persistence_f1": 0.92
+        },
+        "Q3": {
+            "n": 504,
+            "positive_rate": 0.8373015873015873,
+            "lr_f1": 0.9372781065088758,
+            "lr_pr_auc": 0.9868462583181452,
+            "persistence_f1": 0.9274673008323424
+        },
+        "Q4": {
+            "n": 432,
+            "positive_rate": 0.8009259259259259,
+            "lr_f1": 0.940677966101695,
+            "lr_pr_auc": 0.9875814844563897,
+            "persistence_f1": 0.9195402298850575
+        }
+    },
+    "by_last_week_activity": {
+        "last_week_quiet": {
+            "n": 262,
+            "positive_rate": 0.3320610687022901,
+            "lr_accuracy": 0.7824427480916031,
+            "persistence_accuracy": 0.6679389312977099
+        },
+        "last_week_active": {
+            "n": 1178,
+            "positive_rate": 0.9219015280135824,
+            "lr_accuracy": 0.9261460101867572,
+            "persistence_accuracy": 0.9219015280135824
+        }
+    },
+    "lead_time": {
+        "h=1": {
+            "n_test": 1404,
+            "positive_rate": 0.8155270655270656,
+            "lr_f1": 0.9397590361445783,
+            "lr_pr_auc": 0.9848404413738976,
+            "persistence_f1": 0.9229429690901175,
+            "always_positive_f1": 0.8983915260886622
+        },
+        "h=2": {
+            "n_test": 1368,
+            "positive_rate": 0.814327485380117,
+            "lr_f1": 0.9402919062361786,
+            "lr_pr_auc": 0.9840339482674693,
+            "persistence_f1": 0.9239713774597496,
+            "always_positive_f1": 0.8976631748589847
+        },
+        "h=3": {
+            "n_test": 1332,
+            "positive_rate": 0.8138138138138138,
+            "lr_f1": 0.9426751592356688,
+            "lr_pr_auc": 0.9825261649330472,
+            "persistence_f1": 0.9200367647058824,
+            "always_positive_f1": 0.8973509933774835
+        },
+        "h=4": {
+            "n_test": 1296,
+            "positive_rate": 0.8132716049382716,
+            "lr_f1": 0.9428838951310862,
+            "lr_pr_auc": 0.9839847509041103,
+            "persistence_f1": 0.9211892402076451,
+            "always_positive_f1": 0.8970212765957447
+        }
+    }
+}

@@ -1,0 +1,58 @@
+{
+    "always_positive": {
+        "test_pr_auc": 0.8145833333333333,
+        "test_precision": 0.8145833333333333,
+        "test_recall": 1.0,
+        "test_f1": 0.8978185993111366,
+        "test_brier_score": 0.18541666666666667,
+        "test_samples": 1440,
+        "confusion_matrix": {
+            "true_negative": 0,
+            "false_positive": 267,
+            "false_negative": 0,
+            "true_positive": 1173
+        }
+    },
+    "last_week": {
+        "test_pr_auc": 0.9139418665155588,
+        "test_precision": 0.9219015280135824,
+        "test_recall": 0.9258312020460358,
+        "test_f1": 0.9238621863037005,
+        "test_brier_score": 0.12430555555555556,
+        "test_samples": 1440,
+        "confusion_matrix": {
+            "true_negative": 175,
+            "false_positive": 92,
+            "false_negative": 87,
+            "true_positive": 1086
+        }
+    },
+    "last_4_weeks": {
+        "test_pr_auc": 0.8839620468909117,
+        "test_precision": 0.8844984802431611,
+        "test_recall": 0.9923273657289002,
+        "test_f1": 0.9353153877059059,
+        "test_brier_score": 0.11180555555555556,
+        "test_samples": 1440,
+        "confusion_matrix": {
+            "true_negative": 115,
+            "false_positive": 152,
+            "false_negative": 9,
+            "true_positive": 1164
+        }
+    },
+    "active_weeks_12w_ge6": {
+        "test_pr_auc": 0.9731272806279486,
+        "test_precision": 0.9159935379644588,
+        "test_recall": 0.9667519181585678,
+        "test_f1": 0.9406885109912899,
+        "test_brier_score": 0.07282503858024693,
+        "test_samples": 1440,
+        "confusion_matrix": {
+            "true_negative": 163,
+            "false_positive": 104,
+            "false_negative": 39,
+            "true_positive": 1134
+        }
+    }
+}

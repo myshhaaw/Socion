@@ -157,3 +157,7 @@ SOCION aims to preserve privacy and responsible use of public data.
 - Do not create individual-level political or behavioural profiles.
 - Preserve anonymization and respect applicable data licensing and access restrictions.
 - Treat model predictions as estimates rather than verified events.
+
+## Validation Report
+
+Persistence baseline, feature ablation and lead-time analysis are documented in [docs/VALIDATION_REPORT.md](docs/VALIDATION_REPORT.md).
