@@ -161,3 +161,7 @@ SOCION aims to preserve privacy and responsible use of public data.
 ## Validation Report
 
 Persistence baseline, feature ablation and lead-time analysis are documented in [docs/VALIDATION_REPORT.md](docs/VALIDATION_REPORT.md).
+
+### Dashboard
+
+With the API running, open http://127.0.0.1:8000/dashboard. Page 1 takes a state and optional user-reported events; page 2 shows the next-week probability, a what-if score and the validation findings. It is a historical next-week classification demo, not a live early-warning system.
