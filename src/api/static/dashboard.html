@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOCION Dashboard</title>
+<style>
+:root{--bg:#f4ebe1;--card:#fcf8f3;--text:#3d3029;--mut:#8a786c;--acc:#b5836a;--acc2:#8f604a;--line:#e7d9cb;--soft:#f1e4d6;--warn:#f8e8cf;--warnt:#7a5320}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;line-height:1.5}
+header{padding:20px 28px;border-bottom:1px solid var(--line);background:var(--card);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+header h1{margin:0;font-size:22px;color:var(--acc2)}
+.steps{display:flex;gap:8px;font-size:13px}
+.step{padding:5px 14px;border-radius:20px;background:var(--soft);color:var(--mut)}
+.step.on{background:var(--acc);color:#fff}
+main{padding:22px 28px 40px;max-width:1100px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px}
+.card h2{margin:0 0 10px;font-size:16px;color:var(--acc2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.big{font-size:42px;font-weight:700;margin:4px 0}
+.mut{color:var(--mut);font-size:13px}
+.track{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:6px}
+.fill{height:100%;width:0;background:var(--acc);transition:width .4s}
+.warn{background:var(--warn);color:var(--warnt);padding:10px 14px;border-radius:8px;font-size:13px;margin-bottom:16px}
+select,input,button.act{padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--text);font-size:14px;font-family:inherit}
+label{display:block;font-size:12px;color:var(--mut);margin-bottom:3px}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;align-items:end}
+.form .wide{grid-column:1/-1}
+.form input,.form select{width:100%;min-width:0}
+button.act{background:var(--acc);color:#fff;border-color:var(--acc);cursor:pointer;font-weight:600}
+button.act:hover{background:var(--acc2)}
+button.big-btn{padding:12px 26px;font-size:15px}
+button.sec{background:#fff;color:var(--acc2);border:1px solid var(--acc);border-radius:8px;padding:10px 20px;cursor:pointer;font-size:14px;font-weight:600}
+button.ghost{background:transparent;color:var(--acc2);border:1px solid var(--line);border-radius:6px;cursor:pointer;padding:2px 8px;font-size:12px}
+.actions{display:flex;gap:12px;align-items:center;margin-top:6px;flex-wrap:wrap}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--mut);font-weight:600}
+td.cap{white-space:normal;text-align:left;max-width:340px}
+.scroll{overflow-x:auto}
+ul{margin:6px 0 0 18px;padding:0}
+li{margin-bottom:5px}
+#err,#formerr{color:#b03a2e;font-size:13px;margin-top:8px}
+svg text{fill:var(--mut);font-size:10px}
+.delta{font-weight:600}
+.pill{display:inline-block;background:var(--soft);border-radius:20px;padding:2px 12px;font-size:13px;color:var(--acc2)}
+h3.sect{margin:26px 0 12px;font-size:18px;color:var(--acc2)}
+</style>
+</head>
+<body>
+<header>
+  <h1>SOCION: Civil Unrest Forecasting</h1>
+  <div class="steps"><span class="step on" id="s1">1. Input</span><span class="step" id="s2">2. Results</span></div>
+</header>
+<main>
+
+<!-- PAGE 1: INPUT -->
+<section id="p1">
+  <div class="warn">Historical demonstration. The dataset ends in December 2023, so this is <b>not a live forecast</b>. The score estimates whether the state will record any ACLED unrest event in the following week.</div>
+
+  <div class="card">
+    <h2>Choose a state</h2>
+    <label for="state">State / union territory</label>
+    <select id="state" style="min-width:280px" onchange="renderLog('log1', true)"></select>
+    <div id="err"></div>
+  </div>
+
+  <div class="card">
+    <h2>Report an event (optional)</h2>
+    <div class="mut" style="margin-bottom:12px">Each event you add is counted as one unrest event in the state's latest week, and its fatalities are added. The model then re-scores. The caption and type are kept in your log only; the model reads numbers, not text. Entered events are unverified and are not saved to the dataset.</div>
+    <div class="form">
+      <div class="wide"><label for="cap">Event caption</label><input id="cap" maxlength="160" placeholder="e.g. Farmers block highway near district headquarters"></div>
+      <div><label for="edate">Last update (date)</label><input id="edate" type="date"></div>
+      <div><label for="etype">Event type</label>
+        <select id="etype"><option>Protest</option><option>Riot</option><option>Strike or blockade</option><option>Violence against civilians</option><option>Other</option></select></div>
+      <div><label for="efat">Fatalities</label><input id="efat" type="number" min="0" value="0"></div>
+      <div><button class="act" style="width:100%" onclick="addEvent()">Add event</button></div>
+    </div>
+    <div id="formerr"></div>
+  </div>
+
+  <div class="card">
+    <h2>Events added for this state</h2>
+    <div class="scroll" id="log1"></div>
+  </div>
+
+  <div class="actions">
+    <button class="act big-btn" onclick="go('results')">Get forecast →</button>
+    <span class="mut">You can also continue without adding any event.</span>
+  </div>
+</section>
+
+<!-- PAGE 2: RESULTS -->
+<section id="p2" style="display:none">
+  <div class="warn">Historical demonstration, not a live forecast. This is a next-week classification. It has not been shown to give multi-week early warning.</div>
+  <div class="actions" style="margin:0 0 16px">
+    <button class="sec" onclick="go('input')">← Back to inputs</button>
+    <span class="pill">State: <b id="rstate">–</b></span>
+  </div>
+  <div id="rerr" style="color:#b03a2e;font-size:13px;margin-bottom:10px"></div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Next-week probability of recorded unrest</h2>
+      <div class="big" id="prob">–</div>
+      <div class="track"><div class="fill" id="bar"></div></div>
+      <div class="mut" style="margin-top:8px">Logistic Regression on the state's latest historical features</div>
+    </div>
+    <div class="card">
+      <h2>State's typical unrest rate</h2>
+      <div class="big" id="base">–</div>
+      <div class="mut">Share of all weeks in the dataset with unrest next week. Validation showed the model mostly reflects this typical level.</div>
+    </div>
+    <div class="card">
+      <h2>What-if with your events</h2>
+      <div class="big" id="sprob">–</div>
+      <div class="track"><div class="fill" id="sbar"></div></div>
+      <div class="mut" style="margin-top:8px" id="sdelta">No events were added.</div>
+    </div>
+  </div>
+
+  <div class="card"><h2>Your event log</h2><div class="scroll" id="log2"></div></div>
+  <div class="card"><h2>Recent ACLED events per week (last 26 weeks)</h2><div id="chart"></div></div>
+
+  <h3 class="sect">Validation findings</h3>
+  <div class="card">
+    <h2>Key findings</h2>
+    <ul>
+      <li><b>Persistence:</b> a simple "unrest in at least 6 of the last 12 weeks" rule scores F1 0.941, against 0.942 for the GRU. The neural networks do not clearly beat persistence at the 0.5 threshold.</li>
+      <li><b>Feature ablation:</b> a control using only state identity is nearly as good as the full model. GDELT adds no measurable gain beyond ACLED history in this setup.</li>
+      <li><b>Lead time:</b> performance is flat from 1 to 4 weeks ahead, which suggests the models learn each state's typical activity. The evidence supports next-week classification, not demonstrated early warning.</li>
+      <li><b>Base rate:</b> about 81.5% of test weeks are positive, which makes the task easy. GDELT is news-media data, not social-media data.</li>
+    </ul>
+  </div>
+  <div class="card"><h2>Four-model comparison (1,440 test rows)</h2><div class="scroll" id="v1"></div></div>
+  <div class="card"><h2>Persistence baselines (same rows)</h2><div class="scroll" id="v2"></div></div>
+  <div class="card"><h2>Feature ablation (Logistic Regression and Random Forest)</h2><div class="scroll" id="v3"></div></div>
+  <div class="card"><h2>Lead time (Logistic Regression, new targets for week t+h)</h2><div class="scroll" id="v4"></div></div>
+  <div class="card"><h2>Hard cases: was last week quiet?</h2><div class="scroll" id="v5"></div></div>
+</section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const f4 = x => (x === undefined || x === null) ? "–" : Number(x).toFixed(4);
+const title = s => s.replace(/\b\w/g, c => c.toUpperCase());
+let events = [];
+try { events = JSON.parse(localStorage.getItem("socion_events") || "[]"); } catch (e) { events = []; }
+function saveEvents() { try { localStorage.setItem("socion_events", JSON.stringify(events)); } catch (e) {} }
+
+async function j(url, opts) {
+  const r = await fetch(url, opts);
+  if (!r.ok) {
+    let d = r.statusText;
+    try { d = (await r.json()).detail || d; } catch (e) {}
+    throw new Error(typeof d === "string" ? d : JSON.stringify(d));
+  }
+  return r.json();
+}
+
+function stateEvents() { return events.filter(e => e.state === $("state").value); }
+
+function go(page) {
+  const res = page === "results";
+  $("p1").style.display = res ? "none" : "";
+  $("p2").style.display = res ? "" : "none";
+  $("s1").className = res ? "step" : "step on";
+  $("s2").className = res ? "step on" : "step";
+  window.scrollTo(0, 0);
+  if (res) loadResults();
+}
+
+function renderLog(id, removable) {
+  const list = stateEvents();
+  const box = $(id);
+  if (!list.length) { box.innerHTML = '<span class="mut">No events added.</span>'; return; }
+  const t = document.createElement("table");
+  t.innerHTML = "<thead><tr><th>Caption</th><th>Type</th><th>Last update</th><th>Fatalities</th>" + (removable ? "<th></th>" : "") + "</tr></thead>";
+  const tb = document.createElement("tbody");
+  list.forEach(e => {
+    const tr = document.createElement("tr");
+    [e.caption, e.type, e.date, String(e.fatalities)].forEach((c, i) => {
+      const td = document.createElement("td");
+      td.textContent = c;
+      if (i === 0) td.className = "cap";
+      tr.appendChild(td);
+    });
+    if (removable) {
+      const td = document.createElement("td");
+      const b = document.createElement("button");
+      b.className = "ghost"; b.textContent = "Remove";
+      b.onclick = () => { events = events.filter(x => x.id !== e.id); saveEvents(); renderLog("log1", true); };
+      td.appendChild(b); tr.appendChild(td);
+    }
+    tb.appendChild(tr);
+  });
+  t.appendChild(tb);
+  box.innerHTML = ""; box.appendChild(t);
+}
+
+function addEvent() {
+  const cap = $("cap").value.trim(), date = $("edate").value;
+  const fat = Math.max(0, parseInt($("efat").value || "0", 10) || 0);
+  if (!cap) { $("formerr").textContent = "Please enter an event caption."; return; }
+  if (!date) { $("formerr").textContent = "Please choose the last update date."; return; }
+  $("formerr").textContent = "";
+  events.push({ id: Date.now(), state: $("state").value, caption: cap, type: $("etype").value, date: date, fatalities: fat });
+  saveEvents();
+  $("cap").value = ""; $("efat").value = "0";
+  renderLog("log1", true);
+}
+
+function drawChart(rows) {
+  const W = 700, H = 170, pad = 24;
+  const max = Math.max(1, ...rows.map(r => r.acled_1w));
+  const bw = (W - pad) / rows.length;
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Weekly ACLED events">`;
+  s += `<line x1="${pad}" y1="${H-pad}" x2="${W}" y2="${H-pad}" stroke="#8a786c" opacity=".35"/>`;
+  s += `<text x="0" y="12">${max}</text><text x="0" y="${H-pad}">0</text>`;
+  rows.forEach((r, i) => {
+    const h = (r.acled_1w / max) * (H - pad - 16);
+    const x = pad + i * bw + 1;
+    s += `<rect x="${x}" y="${H-pad-h}" width="${Math.max(1,bw-2)}" height="${h}" fill="#b5836a" rx="2"><title>${r.week}: ${r.acled_1w} ACLED events</title></rect>`;
+  });
+  s += `<text x="${pad}" y="${H-8}">${rows[0].week}</text><text x="${W-60}" y="${H-8}">${rows[rows.length-1].week}</text></svg>`;
+  $("chart").innerHTML = s;
+}
+
+async function loadResults() {
+  const s = $("state").value;
+  $("rstate").textContent = title(s);
+  $("rerr").textContent = "";
+  renderLog("log2", false);
+  try {
+    const [p, h] = await Promise.all([
+      j("/predict/latest?state=" + encodeURIComponent(s)),
+      j("/ui/history?state=" + encodeURIComponent(s))
+    ]);
+    const baseProb = p.event_probability;
+    $("prob").textContent = (baseProb * 100).toFixed(1) + "%";
+    $("bar").style.width = (baseProb * 100) + "%";
+    $("base").textContent = (h.base_rate * 100).toFixed(1) + "%";
+    drawChart(h.rows);
+    await rescore(h.latest_features, baseProb);
+  } catch (e) {
+    $("rerr").textContent = "Could not load results: " + e.message;
+  }
+  if (!window.vLoaded) loadValidation();
+}
+
+async function rescore(latest, baseProb) {
+  const list = stateEvents();
+  if (!list.length) {
+    $("sprob").textContent = "–"; $("sbar").style.width = "0";
+    $("sdelta").textContent = "No events were added.";
+    return;
+  }
+  const n = list.length, fat = list.reduce((a, e) => a + e.fatalities, 0);
+  const f = Object.assign({}, latest);
+  f.acled_1w += n; f.acled_4w += n; f.acled_12w += n; f.acled_trend += n;
+  f.fatalities_4w += fat;
+  if (latest.acled_1w === 0) f.acled_active_weeks_12w = Math.min(12, latest.acled_active_weeks_12w + 1);
+  try {
+    const r = await j("/predict", { method: "POST", headers: { "Content-Type": "application/json" },
+                                    body: JSON.stringify(Object.assign({ state: $("state").value }, f)) });
+    const p = r.event_probability, d = (p - baseProb) * 100;
+    $("sprob").textContent = (p * 100).toFixed(1) + "%";
+    $("sbar").style.width = (p * 100) + "%";
+    $("sdelta").innerHTML = `Baseline ${(baseProb*100).toFixed(1)}%. With ${n} added event${n>1?"s":""} and ${fat} fatalit${fat===1?"y":"ies"}: <span class="delta">${d>=0?"+":""}${d.toFixed(1)} percentage points</span>.`;
+  } catch (e) {
+    $("sdelta").textContent = "Could not re-score: " + e.message;
+  }
+}
+
+function table(headers, rows) {
+  let t = "<table><thead><tr>" + headers.map(h => `<th>${h}</th>`).join("") + "</tr></thead><tbody>";
+  rows.forEach(r => { t += "<tr>" + r.map(c => `<td>${c}</td>`).join("") + "</tr>"; });
+  return t + "</tbody></table>";
+}
+
+function metricRows(obj) {
+  return Object.entries(obj).map(([k, m]) => [
+    k, f4(m.test_pr_auc), f4(m.test_precision), f4(m.test_recall), f4(m.test_f1), f4(m.test_brier_score)
+  ]);
+}
+
+async function loadValidation() {
+  try {
+    const v = await j("/ui/validation");
+    const H = ["PR-AUC", "Precision", "Recall", "F1", "Brier"];
+    if (v.fair) $("v1").innerHTML = table(["Model", ...H], metricRows(v.fair));
+    if (v.persistence) $("v2").innerHTML = table(["Rule", ...H], metricRows(v.persistence));
+    if (v.ablation) $("v3").innerHTML = table(["Model | features", ...H], metricRows(v.ablation));
+    if (v.robustness) {
+      const lt = v.robustness.lead_time;
+      $("v4").innerHTML = table(
+        ["Horizon", "Test rows", "Positive rate", "LR F1", "LR PR-AUC", "Persistence F1", "Always-positive F1"],
+        Object.entries(lt).map(([k, r]) => [k, r.n_test, f4(r.positive_rate), f4(r.lr_f1), f4(r.lr_pr_auc), f4(r.persistence_f1), f4(r.always_positive_f1)]));
+      const b = v.robustness.by_last_week_activity;
+      $("v5").innerHTML = table(
+        ["Group", "Rows", "Positive rate", "LR accuracy", "Persistence accuracy"],
+        Object.entries(b).map(([k, r]) => [k.replace(/_/g, " "), r.n, f4(r.positive_rate), f4(r.lr_accuracy), f4(r.persistence_accuracy)]));
+    }
+    window.vLoaded = true;
+  } catch (e) {
+    $("v1").textContent = "Could not load validation results: " + e.message;
+  }
+}
+
+async function init() {
+  $("edate").value = new Date().toISOString().slice(0, 10);
+  try {
+    const states = await j("/ui/states");
+    $("state").innerHTML = states.map(s => `<option value="${s}">${title(s)}</option>`).join("");
+    $("state").value = states.includes("delhi") ? "delhi" : states[0];
+    renderLog("log1", true);
+  } catch (e) {
+    $("err").textContent = "Could not load states: " + e.message;
+  }
+}
+init();
+</script>
+</body>
+</html>

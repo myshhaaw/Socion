@@ -179,3 +179,7 @@ def predict_latest(state: str):
 
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
+
+
+from src.api.ui import router as ui_router
+app.include_router(ui_router)
