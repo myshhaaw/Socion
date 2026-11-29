@@ -1,21 +1,9 @@
-# Annotation guidelines (real test set)
+# Socion annotation policy v2
 
-Label each article from `text_excerpt` (open `url` if you need more). One row = one article.
+Apply relevance independently of temporal status. A specific planned protest, strike, march, blockade or demonstration is relevant (`event_report`) with `event_status=planned` and `reported_occurrence=false`. Specific ongoing and past reports are relevant with ongoing/historical status. Figurative usage, sports, diplomatic notes and general commentary are not event reports. Use uncertain for unclear or hypothetical claims; do not force an unsupported label.
 
-**is_unrest_event** = 1 only if the article mainly reports a *specific* protest, riot, strike, march or blockade that
-happened, is happening, or is announced for a specific time. Otherwise 0.
-Label 0 for: opinion/analysis about unrest in general, history/anniversaries, election campaign rallies, sports,
-police/crime news with no public gathering, passing mention of a protest as background, diplomatic "protest notes".
+Categories: protest, demonstration, strike, riot, clash, civil_disruption, other, unknown, none. Copy exact trigger and argument evidence using zero-based start and exclusive end offsets. Unknown fields remain unknown. Store reviewer identity, review time, rationale, annotation method and review status. The dashboard exports these as JSONL for exact-span evaluation.
 
-**event_type** (if 1): protest (gathering/sit-in/demonstration), riot (violent, property damage, clashes),
-strike (work stoppage, bandh), march (moving rally/procession), blockade (roads/rail blocked). If mixed, pick the main one
-(violence -> riot). If 0, write `none`.
+Legacy CSVs retain their historical schemas (march/blockade and past). Map past to historical, march to demonstration and blockade to civil_disruption when creating a versioned v2 annotation set. Never silently rewrite the source. The original source labels are synthetic/provisional; exported human labels require actual review. Do not compare scores across different target definitions without explicit mapping.
 
-**event_status** (if 1): past / ongoing / planned. If 0, write `none`.
-
-**state_in_text**: the Indian state the main event happened in, as written in the article (blank if not stated).
-**cause**: the demand/reason, copied as a short phrase from the article (blank if not stated).
-**notes**: anything unclear. When unsure, make your best choice and write why.
-
-Do not edit other columns. Save your finished sheet as `labeled_<yourname>.csv` in this folder.
-The first 20 rows are shared by everyone: label them independently, do not discuss until all are done.
+Refer to docs/INTEGRATED_RUNBOOK.md for reproducible commands and the publication-dated extraction-to-temporal bridge.
