@@ -10,7 +10,8 @@ def test_home():
     response = client.get("/")
 
     assert response.status_code == 200
-    assert response.json()["project"] == "SOCION"
+    assert response.url.path == "/dashboard"
+    assert "SOCION Dashboard" in response.text
 
 
 def test_health():

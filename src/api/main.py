@@ -53,10 +53,8 @@ def load_model():
 
 @app.get("/")
 def home():
-    return {
-        "project": "SOCION",
-        "message": "SOCION Forecasting API is running"
-    }
+    from fastapi.responses import RedirectResponse
+    return RedirectResponse(url="/dashboard")
 
 @app.get("/health")
 def health():
