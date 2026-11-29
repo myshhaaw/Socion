@@ -1,3 +1,20 @@
+# Integrated Socion research workspace
+
+Start the light dashboard from this repository root:
+
+```powershell
+python -m pip install -r requirements_runtime.txt
+python -m src.api.build_local_model
+python -m src.research.evaluate
+python -m streamlit run dashboard.py
+```
+
+The dashboard includes report extraction, batch CSV export, human span review, historical replay through the local API application, and reproducible experiment results. Planned relevance is separate from reported occurrence. The text-to-state-week bridge and equal-row text/aggregate/combined comparison are implemented; measuring text improvement requires actual publication-dated report coverage.
+
+See [Integrated runbook](docs/INTEGRATED_RUNBOOK.md) for schemas, commands, evaluation limitations and the research gap status. See [Research audit](docs/RESEARCH_AUDIT_2026_11_29.md) for the supplied PDF deliverables. Original teammate results are preserved below.
+
+---
+
 # SOCION
 
 **An NLP-Driven Framework for Civil Unrest Event Extraction and Temporal Forecasting from Social Media Data**

@@ -11,6 +11,7 @@ from pydantic import BaseModel, Field
 ROOT = Path(__file__).resolve().parents[2]
 
 MODEL_PATH = ROOT / "artifacts" / "forecasting" / "logistic_regression.joblib"
+LOCAL_MODEL_PATH = ROOT / "artifacts" / "forecasting" / "logistic_regression_local.joblib"
 DATA_PATH = ROOT / "data" / "processed" / "forecasting_dataset.csv"
 
 app = FastAPI(
@@ -45,7 +46,7 @@ def load_model():
         if not MODEL_PATH.exists():
             raise FileNotFoundError("Forecasting model not found")
 
-        model = joblib.load(MODEL_PATH)
+        model = joblib.load(LOCAL_MODEL_PATH if LOCAL_MODEL_PATH.exists() else MODEL_PATH)
 
     return model
 
@@ -70,6 +71,7 @@ def health():
 
         return {
             "status": "healthy",
+            "artifact": (LOCAL_MODEL_PATH if LOCAL_MODEL_PATH.exists() else MODEL_PATH).name,
             "model": "logistic_regression",
             "model_available": True,
             "dataset_available": True,
@@ -94,6 +96,9 @@ def predict(request: PredictionRequest):
 
         return {
             "state": request.state,
+            "model_version": "historical-lr-local-v1" if LOCAL_MODEL_PATH.exists() else "historical-lr-original",
+            "threshold": 0.5,
+            "probability_status": "uncalibrated historical estimate",
             "forecast_horizon_days": 7,
             "event_probability": round(risk_probability, 4),
             "interpretation": (

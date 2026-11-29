@@ -1,0 +1,359 @@
+state,week,target,probability,model,wrong
+andaman and nicobar islands,2023-01-07,1,0.43066804461348457,state_only,True
+arunachal pradesh,2023-01-07,0,0.7358657623080489,state_only,True
+goa,2023-01-07,0,0.7004362062053767,state_only,True
+meghalaya,2023-01-07,0,0.7613880060911874,state_only,True
+nagaland,2023-01-07,1,0.48961485358975787,state_only,True
+ladakh,2023-01-14,1,0.21020933069809183,state_only,True
+meghalaya,2023-01-14,0,0.7613880060911874,state_only,True
+nagaland,2023-01-14,1,0.48961485358975787,state_only,True
+sikkim,2023-01-14,1,0.2200360419515771,state_only,True
+arunachal pradesh,2023-01-21,0,0.7358657623080489,state_only,True
+jharkhand,2023-01-21,0,0.9489109630221523,state_only,True
+ladakh,2023-01-21,1,0.21020933069809183,state_only,True
+meghalaya,2023-01-21,0,0.7613880060911874,state_only,True
+mizoram,2023-01-21,1,0.32720725933408584,state_only,True
+nagaland,2023-01-21,1,0.48961485358975787,state_only,True
+puducherry,2023-01-21,0,0.6464482771314103,state_only,True
+sikkim,2023-01-21,1,0.2200360419515771,state_only,True
+telangana,2023-01-21,0,0.9770967063328814,state_only,True
+andaman and nicobar islands,2023-01-28,1,0.43066804461348457,state_only,True
+arunachal pradesh,2023-01-28,0,0.7358657623080489,state_only,True
+andaman and nicobar islands,2023-02-04,1,0.43066804461348457,state_only,True
+nagaland,2023-02-04,1,0.48961485358975787,state_only,True
+uttarakhand,2023-02-04,0,0.907599000815931,state_only,True
+andaman and nicobar islands,2023-02-11,1,0.43066804461348457,state_only,True
+arunachal pradesh,2023-02-11,0,0.7358657623080489,state_only,True
+nagaland,2023-02-11,1,0.48961485358975787,state_only,True
+puducherry,2023-02-11,0,0.6464482771314103,state_only,True
+mizoram,2023-02-18,1,0.32720725933408584,state_only,True
+nagaland,2023-02-18,1,0.48961485358975787,state_only,True
+andaman and nicobar islands,2023-02-25,1,0.43066804461348457,state_only,True
+chhattisgarh,2023-02-25,0,0.551187208588941,state_only,True
+nagaland,2023-02-25,1,0.48961485358975787,state_only,True
+andaman and nicobar islands,2023-03-04,1,0.43066804461348457,state_only,True
+nagaland,2023-03-04,1,0.48961485358975787,state_only,True
+puducherry,2023-03-04,0,0.6464482771314103,state_only,True
+andaman and nicobar islands,2023-03-11,1,0.43066804461348457,state_only,True
+arunachal pradesh,2023-03-11,0,0.7358657623080489,state_only,True
+andaman and nicobar islands,2023-03-18,1,0.43066804461348457,state_only,True
+mizoram,2023-03-18,1,0.32720725933408584,state_only,True
+nagaland,2023-03-18,1,0.48961485358975787,state_only,True
+sikkim,2023-03-18,1,0.2200360419515771,state_only,True
+andaman and nicobar islands,2023-03-25,1,0.43066804461348457,state_only,True
+meghalaya,2023-03-25,0,0.7613880060911874,state_only,True
+mizoram,2023-03-25,1,0.32720725933408584,state_only,True
+nagaland,2023-03-25,1,0.48961485358975787,state_only,True
+gujarat,2023-04-01,0,0.9075990008159308,state_only,True
+ladakh,2023-04-01,1,0.21020933069809183,state_only,True
+meghalaya,2023-04-01,0,0.7613880060911874,state_only,True
+mizoram,2023-04-01,1,0.32720725933408584,state_only,True
+sikkim,2023-04-01,1,0.2200360419515771,state_only,True
+andaman and nicobar islands,2023-04-08,1,0.43066804461348457,state_only,True
+bihar,2023-04-08,0,0.9442587946683987,state_only,True
+chhattisgarh,2023-04-08,0,0.551187208588941,state_only,True
+gujarat,2023-04-08,0,0.9075990008159308,state_only,True
+ladakh,2023-04-08,1,0.21020933069809183,state_only,True
+nagaland,2023-04-08,1,0.48961485358975787,state_only,True
+sikkim,2023-04-08,1,0.2200360419515771,state_only,True
+andaman and nicobar islands,2023-04-15,1,0.43066804461348457,state_only,True
+bihar,2023-04-15,0,0.9442587946683987,state_only,True
+chhattisgarh,2023-04-15,0,0.551187208588941,state_only,True
+odisha,2023-04-15,0,0.9848761371529057,state_only,True
+andaman and nicobar islands,2023-04-22,1,0.43066804461348457,state_only,True
+arunachal pradesh,2023-04-22,0,0.7358657623080489,state_only,True
+nagaland,2023-04-22,1,0.48961485358975787,state_only,True
+andaman and nicobar islands,2023-04-29,1,0.43066804461348457,state_only,True
+bihar,2023-04-29,0,0.9442587946683987,state_only,True
+chhattisgarh,2023-04-29,0,0.551187208588941,state_only,True
+goa,2023-04-29,0,0.7004362062053767,state_only,True
+gujarat,2023-04-29,0,0.9075990008159308,state_only,True
+andaman and nicobar islands,2023-05-06,1,0.43066804461348457,state_only,True
+puducherry,2023-05-06,0,0.6464482771314103,state_only,True
+arunachal pradesh,2023-05-13,0,0.7358657623080489,state_only,True
+puducherry,2023-05-13,0,0.6464482771314103,state_only,True
+andaman and nicobar islands,2023-05-20,1,0.43066804461348457,state_only,True
+arunachal pradesh,2023-05-20,0,0.7358657623080489,state_only,True
+mizoram,2023-05-20,1,0.32720725933408584,state_only,True
+nagaland,2023-05-20,1,0.48961485358975787,state_only,True
+chhattisgarh,2023-05-27,0,0.551187208588941,state_only,True
+meghalaya,2023-05-27,0,0.7613880060911874,state_only,True
+mizoram,2023-05-27,1,0.32720725933408584,state_only,True
+nagaland,2023-06-03,1,0.48961485358975787,state_only,True
+sikkim,2023-06-03,1,0.2200360419515771,state_only,True
+arunachal pradesh,2023-06-17,0,0.7358657623080489,state_only,True
+chhattisgarh,2023-06-17,0,0.551187208588941,state_only,True
+nagaland,2023-06-17,1,0.48961485358975787,state_only,True
+puducherry,2023-06-17,0,0.6464482771314103,state_only,True
+arunachal pradesh,2023-06-24,0,0.7358657623080489,state_only,True
+gujarat,2023-06-24,0,0.9075990008159308,state_only,True
+mizoram,2023-06-24,1,0.32720725933408584,state_only,True
+sikkim,2023-06-24,1,0.2200360419515771,state_only,True
+andaman and nicobar islands,2023-07-01,1,0.43066804461348457,state_only,True
+himachal pradesh,2023-07-01,0,0.9169544701938748,state_only,True
+mizoram,2023-07-01,1,0.32720725933408584,state_only,True
+nagaland,2023-07-01,1,0.48961485358975787,state_only,True
+sikkim,2023-07-01,1,0.2200360419515771,state_only,True
+mizoram,2023-07-08,1,0.32720725933408584,state_only,True
+nagaland,2023-07-08,1,0.48961485358975787,state_only,True
+mizoram,2023-07-15,1,0.32720725933408584,state_only,True
+nagaland,2023-07-15,1,0.48961485358975787,state_only,True
+sikkim,2023-07-15,1,0.2200360419515771,state_only,True
+andaman and nicobar islands,2023-07-22,1,0.43066804461348457,state_only,True
+lakshadweep,2023-07-22,1,0.05283780904694505,state_only,True
+nagaland,2023-07-22,1,0.48961485358975787,state_only,True
+andaman and nicobar islands,2023-07-29,1,0.43066804461348457,state_only,True
+lakshadweep,2023-07-29,1,0.05283780904694505,state_only,True
+mizoram,2023-07-29,1,0.32720725933408584,state_only,True
+nagaland,2023-07-29,1,0.48961485358975787,state_only,True
+sikkim,2023-07-29,1,0.2200360419515771,state_only,True
+andaman and nicobar islands,2023-08-05,1,0.43066804461348457,state_only,True
+bihar,2023-08-05,0,0.9442587946683987,state_only,True
+chandigarh,2023-08-05,0,0.9680193045991417,state_only,True
+chhattisgarh,2023-08-05,0,0.551187208588941,state_only,True
+himachal pradesh,2023-08-05,0,0.9169544701938748,state_only,True
+meghalaya,2023-08-05,0,0.7613880060911874,state_only,True
+nagaland,2023-08-05,1,0.48961485358975787,state_only,True
+andaman and nicobar islands,2023-08-12,1,0.43066804461348457,state_only,True
+arunachal pradesh,2023-08-12,0,0.7358657623080489,state_only,True
+andaman and nicobar islands,2023-08-19,1,0.43066804461348457,state_only,True
+nagaland,2023-08-19,1,0.48961485358975787,state_only,True
+andaman and nicobar islands,2023-08-26,1,0.43066804461348457,state_only,True
+arunachal pradesh,2023-08-26,0,0.7358657623080489,state_only,True
+jharkhand,2023-08-26,0,0.9489109630221523,state_only,True
+ladakh,2023-08-26,1,0.21020933069809183,state_only,True
+meghalaya,2023-09-02,0,0.7613880060911874,state_only,True
+puducherry,2023-09-02,0,0.6464482771314103,state_only,True
+uttarakhand,2023-09-02,0,0.907599000815931,state_only,True
+andaman and nicobar islands,2023-09-09,1,0.43066804461348457,state_only,True
+goa,2023-09-09,0,0.7004362062053767,state_only,True
+mizoram,2023-09-09,1,0.32720725933408584,state_only,True
+puducherry,2023-09-09,0,0.6464482771314103,state_only,True
+rajasthan,2023-09-09,0,0.9215476015760173,state_only,True
+nagaland,2023-09-16,1,0.48961485358975787,state_only,True
+mizoram,2023-09-23,1,0.32720725933408584,state_only,True
+andaman and nicobar islands,2023-09-30,1,0.43066804461348457,state_only,True
+ladakh,2023-09-30,1,0.21020933069809183,state_only,True
+nagaland,2023-09-30,1,0.48961485358975787,state_only,True
+arunachal pradesh,2023-10-07,0,0.7358657623080489,state_only,True
+mizoram,2023-10-07,1,0.32720725933408584,state_only,True
+nagaland,2023-10-07,1,0.48961485358975787,state_only,True
+arunachal pradesh,2023-10-14,0,0.7358657623080489,state_only,True
+chhattisgarh,2023-10-14,0,0.551187208588941,state_only,True
+ladakh,2023-10-14,1,0.21020933069809183,state_only,True
+meghalaya,2023-10-14,0,0.7613880060911874,state_only,True
+chhattisgarh,2023-10-21,0,0.551187208588941,state_only,True
+goa,2023-10-21,0,0.7004362062053767,state_only,True
+nagaland,2023-10-21,1,0.48961485358975787,state_only,True
+andaman and nicobar islands,2023-10-28,1,0.43066804461348457,state_only,True
+mizoram,2023-10-28,1,0.32720725933408584,state_only,True
+nagaland,2023-10-28,1,0.48961485358975787,state_only,True
+andaman and nicobar islands,2023-11-04,1,0.43066804461348457,state_only,True
+mizoram,2023-11-04,1,0.32720725933408584,state_only,True
+rajasthan,2023-11-04,0,0.9215476015760173,state_only,True
+andaman and nicobar islands,2023-11-11,1,0.43066804461348457,state_only,True
+arunachal pradesh,2023-11-11,0,0.7358657623080489,state_only,True
+chhattisgarh,2023-11-11,0,0.551187208588941,state_only,True
+meghalaya,2023-11-11,0,0.7613880060911874,state_only,True
+puducherry,2023-11-11,0,0.6464482771314103,state_only,True
+sikkim,2023-11-11,1,0.2200360419515771,state_only,True
+andaman and nicobar islands,2023-11-18,1,0.43066804461348457,state_only,True
+bihar,2023-11-18,0,0.9442587946683987,state_only,True
+mizoram,2023-11-18,1,0.32720725933408584,state_only,True
+nagaland,2023-11-18,1,0.48961485358975787,state_only,True
+andaman and nicobar islands,2023-11-25,1,0.43066804461348457,state_only,True
+chhattisgarh,2023-11-25,0,0.551187208588941,state_only,True
+meghalaya,2023-11-25,0,0.7613880060911874,state_only,True
+puducherry,2023-11-25,0,0.6464482771314103,state_only,True
+andaman and nicobar islands,2023-12-02,1,0.43066804461348457,state_only,True
+bihar,2023-12-02,0,0.9442587946683987,state_only,True
+chhattisgarh,2023-12-02,0,0.551187208588941,state_only,True
+mizoram,2023-12-02,1,0.32720725933408584,state_only,True
+nagaland,2023-12-02,1,0.48961485358975787,state_only,True
+andaman and nicobar islands,2023-12-09,1,0.43066804461348457,state_only,True
+meghalaya,2023-12-09,0,0.7613880060911874,state_only,True
+nagaland,2023-12-09,1,0.48961485358975787,state_only,True
+arunachal pradesh,2023-12-16,0,0.7358657623080489,state_only,True
+chandigarh,2023-12-16,0,0.9680193045991417,state_only,True
+meghalaya,2023-12-16,0,0.7613880060911874,state_only,True
+andaman and nicobar islands,2023-12-23,1,0.43066804461348457,state_only,True
+arunachal pradesh,2023-12-23,0,0.7358657623080489,state_only,True
+chandigarh,2023-12-23,0,0.9680193045991417,state_only,True
+andaman and nicobar islands,2023-01-07,1,0.46169037489887405,aggregate,True
+goa,2023-01-07,0,0.7816872845114076,aggregate,True
+meghalaya,2023-01-07,0,0.6552121628523212,aggregate,True
+andaman and nicobar islands,2023-01-14,0,0.5583777793860498,aggregate,True
+arunachal pradesh,2023-01-14,1,0.448194310661188,aggregate,True
+ladakh,2023-01-14,1,0.17154041369240747,aggregate,True
+meghalaya,2023-01-14,0,0.6025753691360977,aggregate,True
+sikkim,2023-01-14,1,0.15104809798564672,aggregate,True
+andaman and nicobar islands,2023-01-21,0,0.5057461737137022,aggregate,True
+arunachal pradesh,2023-01-21,0,0.5363763285034953,aggregate,True
+jharkhand,2023-01-21,0,0.9411375269435144,aggregate,True
+ladakh,2023-01-21,1,0.1844718309950147,aggregate,True
+meghalaya,2023-01-21,0,0.5422562284282887,aggregate,True
+mizoram,2023-01-21,1,0.23393902154761492,aggregate,True
+puducherry,2023-01-21,0,0.7393604347810558,aggregate,True
+sikkim,2023-01-21,1,0.21655241497122799,aggregate,True
+telangana,2023-01-21,0,0.9749754632430144,aggregate,True
+andaman and nicobar islands,2023-01-28,1,0.44013576151918077,aggregate,True
+meghalaya,2023-01-28,1,0.4930779065782511,aggregate,True
+nagaland,2023-01-28,0,0.6613354134599938,aggregate,True
+arunachal pradesh,2023-02-04,1,0.4085213562475787,aggregate,True
+uttarakhand,2023-02-04,0,0.9666472304842743,aggregate,True
+puducherry,2023-02-11,0,0.7640367375799033,aggregate,True
+andaman and nicobar islands,2023-02-18,0,0.6077055088203719,aggregate,True
+arunachal pradesh,2023-02-18,1,0.4119774316981549,aggregate,True
+mizoram,2023-02-18,1,0.26588690956204436,aggregate,True
+arunachal pradesh,2023-02-25,1,0.4604808601813044,aggregate,True
+chhattisgarh,2023-02-25,0,0.9476185995273091,aggregate,True
+arunachal pradesh,2023-03-04,1,0.4915273514000044,aggregate,True
+puducherry,2023-03-04,0,0.7254159318806933,aggregate,True
+arunachal pradesh,2023-03-11,0,0.5540961457643836,aggregate,True
+nagaland,2023-03-11,0,0.776172581911816,aggregate,True
+mizoram,2023-03-18,1,0.2664712637718651,aggregate,True
+sikkim,2023-03-18,1,0.17769976868106463,aggregate,True
+meghalaya,2023-03-25,0,0.7212415467207528,aggregate,True
+mizoram,2023-03-25,1,0.3112120077107198,aggregate,True
+andaman and nicobar islands,2023-04-01,0,0.671994844768272,aggregate,True
+gujarat,2023-04-01,0,0.9762855919590784,aggregate,True
+ladakh,2023-04-01,1,0.17173414000550352,aggregate,True
+meghalaya,2023-04-01,0,0.6906918747393479,aggregate,True
+mizoram,2023-04-01,1,0.33022034742884304,aggregate,True
+nagaland,2023-04-01,0,0.695839264315719,aggregate,True
+sikkim,2023-04-01,1,0.20895177467752352,aggregate,True
+bihar,2023-04-08,0,0.9794947756974415,aggregate,True
+chhattisgarh,2023-04-08,0,0.9845722398064519,aggregate,True
+gujarat,2023-04-08,0,0.943549709093158,aggregate,True
+ladakh,2023-04-08,1,0.22963812386962607,aggregate,True
+sikkim,2023-04-08,1,0.25847509995388945,aggregate,True
+bihar,2023-04-15,0,0.9482453617524512,aggregate,True
+chhattisgarh,2023-04-15,0,0.890314916211992,aggregate,True
+nagaland,2023-04-15,0,0.6389821906480907,aggregate,True
+odisha,2023-04-15,0,0.9995463674204697,aggregate,True
+arunachal pradesh,2023-04-22,0,0.7248759112948685,aggregate,True
+bihar,2023-04-29,0,0.9034324922718355,aggregate,True
+chhattisgarh,2023-04-29,0,0.861566549817474,aggregate,True
+goa,2023-04-29,0,0.8910087967817764,aggregate,True
+gujarat,2023-04-29,0,0.8817728355523327,aggregate,True
+nagaland,2023-04-29,0,0.648185220393937,aggregate,True
+nagaland,2023-05-06,0,0.5641873049098699,aggregate,True
+puducherry,2023-05-06,0,0.7492338092764076,aggregate,True
+andaman and nicobar islands,2023-05-13,0,0.7358050983729109,aggregate,True
+arunachal pradesh,2023-05-13,0,0.7555839831858996,aggregate,True
+puducherry,2023-05-13,0,0.7202405408476734,aggregate,True
+arunachal pradesh,2023-05-20,0,0.7122669645650261,aggregate,True
+mizoram,2023-05-20,1,0.2776561432083434,aggregate,True
+nagaland,2023-05-20,1,0.4471636303118824,aggregate,True
+andaman and nicobar islands,2023-05-27,0,0.6801375400653438,aggregate,True
+chhattisgarh,2023-05-27,0,0.6823614308305987,aggregate,True
+meghalaya,2023-05-27,0,0.8291256008205677,aggregate,True
+mizoram,2023-05-27,1,0.3341645639545668,aggregate,True
+andaman and nicobar islands,2023-06-03,0,0.597377621855648,aggregate,True
+nagaland,2023-06-03,1,0.40186667932839054,aggregate,True
+sikkim,2023-06-03,1,0.20767680104110492,aggregate,True
+andaman and nicobar islands,2023-06-10,0,0.53559278302522,aggregate,True
+arunachal pradesh,2023-06-17,0,0.7123757666714494,aggregate,True
+chhattisgarh,2023-06-17,0,0.5850970860417625,aggregate,True
+nagaland,2023-06-17,1,0.4043825527787126,aggregate,True
+puducherry,2023-06-17,0,0.7328353278690298,aggregate,True
+arunachal pradesh,2023-06-24,0,0.6590698603362979,aggregate,True
+chhattisgarh,2023-06-24,1,0.49408232266603513,aggregate,True
+gujarat,2023-06-24,0,0.8395448154185025,aggregate,True
+mizoram,2023-06-24,1,0.26956896082356074,aggregate,True
+sikkim,2023-06-24,1,0.20940257045009586,aggregate,True
+andaman and nicobar islands,2023-07-01,1,0.4312006223702219,aggregate,True
+himachal pradesh,2023-07-01,0,0.9597952742535335,aggregate,True
+mizoram,2023-07-01,1,0.2832547138919557,aggregate,True
+nagaland,2023-07-01,1,0.4274221363861964,aggregate,True
+sikkim,2023-07-01,1,0.2241779694988501,aggregate,True
+mizoram,2023-07-08,1,0.3587353766160048,aggregate,True
+nagaland,2023-07-08,1,0.4721386824166663,aggregate,True
+mizoram,2023-07-15,1,0.38019357728446257,aggregate,True
+nagaland,2023-07-15,1,0.47896354652996787,aggregate,True
+sikkim,2023-07-15,1,0.21548702588455343,aggregate,True
+andaman and nicobar islands,2023-07-22,1,0.3286657314679322,aggregate,True
+lakshadweep,2023-07-22,1,0.034407434646713864,aggregate,True
+mizoram,2023-07-22,0,0.6572371820545487,aggregate,True
+nagaland,2023-07-22,1,0.4822569048984091,aggregate,True
+andaman and nicobar islands,2023-07-29,1,0.3702663638755665,aggregate,True
+lakshadweep,2023-07-29,1,0.044910937558532274,aggregate,True
+mizoram,2023-07-29,1,0.4785400474134124,aggregate,True
+sikkim,2023-07-29,1,0.2509258232337415,aggregate,True
+andaman and nicobar islands,2023-08-05,1,0.3469483100249042,aggregate,True
+bihar,2023-08-05,0,0.9071795772066847,aggregate,True
+chandigarh,2023-08-05,0,0.9668023698405896,aggregate,True
+chhattisgarh,2023-08-05,0,0.7629949076256567,aggregate,True
+himachal pradesh,2023-08-05,0,0.9350882092178081,aggregate,True
+meghalaya,2023-08-05,0,0.8286904402763938,aggregate,True
+mizoram,2023-08-05,0,0.5424562311226332,aggregate,True
+andaman and nicobar islands,2023-08-12,1,0.3976276950965922,aggregate,True
+arunachal pradesh,2023-08-12,0,0.8013298531642641,aggregate,True
+mizoram,2023-08-12,0,0.5228267570860534,aggregate,True
+nagaland,2023-08-12,0,0.6315959154597591,aggregate,True
+andaman and nicobar islands,2023-08-19,1,0.40439760383962103,aggregate,True
+arunachal pradesh,2023-08-26,0,0.7500365543290052,aggregate,True
+jharkhand,2023-08-26,0,0.9451140865117007,aggregate,True
+ladakh,2023-08-26,1,0.12411960168935984,aggregate,True
+nagaland,2023-08-26,0,0.6296653773005522,aggregate,True
+andaman and nicobar islands,2023-09-02,0,0.5276090725890034,aggregate,True
+meghalaya,2023-09-02,0,0.8048511370606933,aggregate,True
+nagaland,2023-09-02,0,0.5618480855658423,aggregate,True
+puducherry,2023-09-02,0,0.7871221524087553,aggregate,True
+uttarakhand,2023-09-02,0,0.9371105596140765,aggregate,True
+goa,2023-09-09,0,0.8772594529626856,aggregate,True
+mizoram,2023-09-09,1,0.35644688883253844,aggregate,True
+nagaland,2023-09-09,0,0.5416126140964395,aggregate,True
+puducherry,2023-09-09,0,0.739159192871646,aggregate,True
+rajasthan,2023-09-09,0,0.9635114133651407,aggregate,True
+andaman and nicobar islands,2023-09-16,0,0.6134318680070735,aggregate,True
+mizoram,2023-09-16,0,0.5276272584375805,aggregate,True
+nagaland,2023-09-16,1,0.49846459041603836,aggregate,True
+andaman and nicobar islands,2023-09-23,0,0.5312886959275546,aggregate,True
+mizoram,2023-09-23,1,0.3757921458910299,aggregate,True
+nagaland,2023-09-23,0,0.5714292290501758,aggregate,True
+andaman and nicobar islands,2023-09-30,1,0.4770655122130991,aggregate,True
+ladakh,2023-09-30,1,0.14735455853449345,aggregate,True
+nagaland,2023-09-30,1,0.48492816502311364,aggregate,True
+andaman and nicobar islands,2023-10-07,0,0.6069274733938484,aggregate,True
+arunachal pradesh,2023-10-07,0,0.7692549974749641,aggregate,True
+mizoram,2023-10-07,1,0.3367649642598582,aggregate,True
+andaman and nicobar islands,2023-10-14,0,0.532308409490767,aggregate,True
+arunachal pradesh,2023-10-14,0,0.7224700944437444,aggregate,True
+chhattisgarh,2023-10-14,0,0.7823012992140931,aggregate,True
+ladakh,2023-10-14,1,0.17677071657691829,aggregate,True
+meghalaya,2023-10-14,0,0.776380391816292,aggregate,True
+nagaland,2023-10-14,0,0.5203553471690457,aggregate,True
+chhattisgarh,2023-10-21,0,0.723503408411821,aggregate,True
+goa,2023-10-21,0,0.8354410043085807,aggregate,True
+nagaland,2023-10-21,1,0.4387012147296284,aggregate,True
+andaman and nicobar islands,2023-10-28,1,0.4618811160303909,aggregate,True
+mizoram,2023-10-28,1,0.2885222290721697,aggregate,True
+nagaland,2023-10-28,1,0.4602373022496738,aggregate,True
+mizoram,2023-11-04,1,0.33403503594364753,aggregate,True
+rajasthan,2023-11-04,0,0.9330202372756411,aggregate,True
+andaman and nicobar islands,2023-11-11,1,0.47719206327888153,aggregate,True
+arunachal pradesh,2023-11-11,0,0.7196294370689262,aggregate,True
+chhattisgarh,2023-11-11,0,0.7449860245067819,aggregate,True
+meghalaya,2023-11-11,0,0.802674883051574,aggregate,True
+puducherry,2023-11-11,0,0.7470623315586344,aggregate,True
+sikkim,2023-11-11,1,0.12731770595492317,aggregate,True
+bihar,2023-11-18,0,0.9341795544328917,aggregate,True
+mizoram,2023-11-18,1,0.3512979106353126,aggregate,True
+nagaland,2023-11-18,1,0.39938297591841276,aggregate,True
+chhattisgarh,2023-11-25,0,0.6126312545729873,aggregate,True
+meghalaya,2023-11-25,0,0.7295952276285295,aggregate,True
+puducherry,2023-11-25,0,0.7199810644971102,aggregate,True
+bihar,2023-12-02,0,0.8918502766579691,aggregate,True
+chhattisgarh,2023-12-02,0,0.6237628455236398,aggregate,True
+mizoram,2023-12-02,1,0.3990795964375738,aggregate,True
+nagaland,2023-12-02,1,0.4433858683502751,aggregate,True
+meghalaya,2023-12-09,0,0.7301758786698272,aggregate,True
+andaman and nicobar islands,2023-12-16,0,0.7091813220838405,aggregate,True
+arunachal pradesh,2023-12-16,0,0.7702763314503879,aggregate,True
+chandigarh,2023-12-16,0,0.9601326101138505,aggregate,True
+meghalaya,2023-12-16,0,0.6657118967534142,aggregate,True
+nagaland,2023-12-16,0,0.5748221471924774,aggregate,True
+arunachal pradesh,2023-12-23,0,0.6953743900485895,aggregate,True
+chandigarh,2023-12-23,0,0.9359355795438178,aggregate,True
+nagaland,2023-12-23,0,0.5293058454867593,aggregate,True

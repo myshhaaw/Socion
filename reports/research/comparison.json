@@ -1,0 +1,338 @@
+{
+  "dataset_sha256": "a5bad9375ae774a71c6d691cdc4a2109f663927a12d7e0d0c9daa3475bbdde52",
+  "dataset": "data/processed/forecasting_dataset.csv",
+  "seed": 42,
+  "threshold": 0.5,
+  "threshold_policy": "fixed in advance; not optimized on test",
+  "model_version": "research-lr-v1",
+  "python": "3.13.5",
+  "sklearn": "1.7.2",
+  "split_ranges": {
+    "train": {
+      "min": "2018-03-24 00:00:00",
+      "max": "2021-12-18 00:00:00",
+      "rows": 7056
+    },
+    "val": {
+      "min": "2022-01-01 00:00:00",
+      "max": "2022-12-17 00:00:00",
+      "rows": 1836
+    },
+    "test": {
+      "min": "2023-01-07 00:00:00",
+      "max": "2023-12-23 00:00:00",
+      "rows": 1836
+    }
+  },
+  "models": {
+    "state_only": {
+      "train": {
+        "accuracy": 0.8866213151927438,
+        "f1": 0.928635147190009,
+        "precision": 0.9157283603096411,
+        "recall": 0.9419109663409337,
+        "average_precision": 0.9772511319563826,
+        "brier": 0.08007811505119151,
+        "confusion_matrix": [
+          [
+            1051,
+            479
+          ],
+          [
+            321,
+            5205
+          ]
+        ],
+        "n": 7056,
+        "positive_rate": 0.7831632653061225
+      },
+      "val": {
+        "accuracy": 0.909041394335512,
+        "f1": 0.9435238417314846,
+        "precision": 0.9432048681541582,
+        "recall": 0.9438430311231394,
+        "average_precision": 0.9862754506831245,
+        "brier": 0.06742354454097813,
+        "confusion_matrix": [
+          [
+            274,
+            84
+          ],
+          [
+            83,
+            1395
+          ]
+        ],
+        "n": 1836,
+        "positive_rate": 0.8050108932461874
+      },
+      "test": {
+        "accuracy": 0.9019607843137255,
+        "f1": 0.9395973154362416,
+        "precision": 0.9465855307640297,
+        "recall": 0.9327115256495669,
+        "average_precision": 0.9832211424877029,
+        "brier": 0.06920682004413409,
+        "confusion_matrix": [
+          [
+            256,
+            79
+          ],
+          [
+            101,
+            1400
+          ]
+        ],
+        "n": 1836,
+        "positive_rate": 0.8175381263616558,
+        "f1_week_block_95_interval": [
+          0.931497649429147,
+          0.9472746542780588
+        ],
+        "quiet_previous_week": {
+          "accuracy": 0.7922848664688428,
+          "f1": 0.6428571428571429,
+          "precision": 0.7682926829268293,
+          "recall": 0.5526315789473685,
+          "average_precision": 0.7385198220797891,
+          "brier": 0.13461944408466633,
+          "confusion_matrix": [
+            [
+              204,
+              19
+            ],
+            [
+              51,
+              63
+            ]
+          ],
+          "n": 337,
+          "positive_rate": 0.33827893175074186
+        }
+      }
+    },
+    "aggregate": {
+      "train": {
+        "accuracy": 0.8942743764172335,
+        "f1": 0.9335234361076457,
+        "precision": 0.9195926966292135,
+        "recall": 0.9478827361563518,
+        "average_precision": 0.9818203085654915,
+        "brier": 0.075601934757922,
+        "confusion_matrix": [
+          [
+            1072,
+            458
+          ],
+          [
+            288,
+            5238
+          ]
+        ],
+        "n": 7056,
+        "positive_rate": 0.7831632653061225
+      },
+      "val": {
+        "accuracy": 0.9128540305010894,
+        "f1": 0.9470198675496688,
+        "precision": 0.9273670557717251,
+        "recall": 0.9675236806495264,
+        "average_precision": 0.9870959440037568,
+        "brier": 0.06537812332875083,
+        "confusion_matrix": [
+          [
+            246,
+            112
+          ],
+          [
+            48,
+            1430
+          ]
+        ],
+        "n": 1836,
+        "positive_rate": 0.8050108932461874
+      },
+      "test": {
+        "accuracy": 0.9030501089324618,
+        "f1": 0.9414473684210526,
+        "precision": 0.9298245614035088,
+        "recall": 0.9533644237175216,
+        "average_precision": 0.985316743603025,
+        "brier": 0.06709800778700109,
+        "confusion_matrix": [
+          [
+            227,
+            108
+          ],
+          [
+            70,
+            1431
+          ]
+        ],
+        "n": 1836,
+        "positive_rate": 0.8175381263616558,
+        "f1_week_block_95_interval": [
+          0.932737138417349,
+          0.9487956721172102
+        ],
+        "quiet_previous_week": {
+          "accuracy": 0.7863501483679525,
+          "f1": 0.6571428571428571,
+          "precision": 0.71875,
+          "recall": 0.6052631578947368,
+          "average_precision": 0.7371837336031548,
+          "brier": 0.13479526564958166,
+          "confusion_matrix": [
+            [
+              196,
+              27
+            ],
+            [
+              45,
+              69
+            ]
+          ],
+          "n": 337,
+          "positive_rate": 0.33827893175074186
+        }
+      }
+    },
+    "always_positive": {
+      "train": {
+        "accuracy": 0.7831632653061225,
+        "f1": 0.8783977110157367,
+        "precision": 0.7831632653061225,
+        "recall": 1.0,
+        "average_precision": 0.7831632653061225,
+        "brier": 0.21683673469387754,
+        "confusion_matrix": [
+          [
+            0,
+            1530
+          ],
+          [
+            0,
+            5526
+          ]
+        ],
+        "n": 7056,
+        "positive_rate": 0.7831632653061225
+      },
+      "val": {
+        "accuracy": 0.8050108932461874,
+        "f1": 0.891973445986723,
+        "precision": 0.8050108932461874,
+        "recall": 1.0,
+        "average_precision": 0.8050108932461874,
+        "brier": 0.19498910675381265,
+        "confusion_matrix": [
+          [
+            0,
+            358
+          ],
+          [
+            0,
+            1478
+          ]
+        ],
+        "n": 1836,
+        "positive_rate": 0.8050108932461874
+      },
+      "test": {
+        "accuracy": 0.8175381263616558,
+        "f1": 0.8996104285286185,
+        "precision": 0.8175381263616558,
+        "recall": 1.0,
+        "average_precision": 0.8175381263616558,
+        "brier": 0.18246187363834424,
+        "confusion_matrix": [
+          [
+            0,
+            335
+          ],
+          [
+            0,
+            1501
+          ]
+        ],
+        "n": 1836,
+        "positive_rate": 0.8175381263616558,
+        "f1_week_block_95_interval": [
+          0.8909694956206584,
+          0.90796348547894
+        ]
+      }
+    },
+    "last_week": {
+      "train": {
+        "accuracy": 0.8690476190476191,
+        "f1": 0.9163649529326575,
+        "precision": 0.9166968489677653,
+        "recall": 0.916033297140789,
+        "average_precision": 0.9054844742267225,
+        "brier": 0.13095238095238096,
+        "confusion_matrix": [
+          [
+            1070,
+            460
+          ],
+          [
+            464,
+            5062
+          ]
+        ],
+        "n": 7056,
+        "positive_rate": 0.7831632653061225
+      },
+      "val": {
+        "accuracy": 0.883442265795207,
+        "f1": 0.9275558564658091,
+        "precision": 0.9281842818428184,
+        "recall": 0.9269282814614344,
+        "average_precision": 0.919183790659844,
+        "brier": 0.11655773420479303,
+        "confusion_matrix": [
+          [
+            252,
+            106
+          ],
+          [
+            108,
+            1370
+          ]
+        ],
+        "n": 1836,
+        "positive_rate": 0.8050108932461874
+      },
+      "test": {
+        "accuracy": 0.8769063180827886,
+        "f1": 0.9246666666666666,
+        "precision": 0.9252835223482322,
+        "recall": 0.9240506329113924,
+        "average_precision": 0.9171003277163403,
+        "brier": 0.12309368191721133,
+        "confusion_matrix": [
+          [
+            223,
+            112
+          ],
+          [
+            114,
+            1387
+          ]
+        ],
+        "n": 1836,
+        "positive_rate": 0.8175381263616558,
+        "f1_week_block_95_interval": [
+          0.9157289554139669,
+          0.9330702835463413
+        ]
+      }
+    }
+  },
+  "limitations": [
+    "Historical event dates do not prove information was available in real time",
+    "Week bootstrap intervals are conditional on this single dataset and fixed models",
+    "Text variants require publication-dated reports; no text benefit is claimed when variants are absent"
+  ]
+}

@@ -1,0 +1,208 @@
+{
+  "word_lr": {
+    "version": "word_lr-v1",
+    "dataset_sha256": "7df0c2d7975d74d671faeb5255d4880638b6a14e658b45b3cbb33577f4a369a2",
+    "dataset": "..\\synthetic_civil_unrest_news.csv",
+    "seed": 42,
+    "threshold_policy": "abstain below 0.70; fixed demo policy, not calibrated",
+    "provenance": "source labels; not independently human verified",
+    "scores": {
+      "train": {
+        "accuracy": 1.0,
+        "report": {
+          "event_report": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 679.0
+          },
+          "not_event_report": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 295.0
+          },
+          "accuracy": 1.0,
+          "macro avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 974.0
+          },
+          "weighted avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 974.0
+          }
+        },
+        "rows": 974
+      },
+      "val": {
+        "accuracy": 1.0,
+        "report": {
+          "event_report": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 154.0
+          },
+          "not_event_report": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 75.0
+          },
+          "accuracy": 1.0,
+          "macro avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 229.0
+          },
+          "weighted avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 229.0
+          }
+        },
+        "rows": 229
+      },
+      "test": {
+        "accuracy": 1.0,
+        "report": {
+          "event_report": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 182.0
+          },
+          "not_event_report": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 65.0
+          },
+          "accuracy": 1.0,
+          "macro avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 247.0
+          },
+          "weighted avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 247.0
+          }
+        },
+        "rows": 247
+      }
+    }
+  },
+  "character_lr": {
+    "version": "character_lr-v1",
+    "dataset_sha256": "7df0c2d7975d74d671faeb5255d4880638b6a14e658b45b3cbb33577f4a369a2",
+    "dataset": "..\\synthetic_civil_unrest_news.csv",
+    "seed": 42,
+    "threshold_policy": "abstain below 0.70; fixed demo policy, not calibrated",
+    "provenance": "source labels; not independently human verified",
+    "scores": {
+      "train": {
+        "accuracy": 0.9989733059548255,
+        "report": {
+          "event_report": {
+            "precision": 1.0,
+            "recall": 0.9985272459499264,
+            "f1-score": 0.9992630803242447,
+            "support": 679.0
+          },
+          "not_event_report": {
+            "precision": 0.9966216216216216,
+            "recall": 1.0,
+            "f1-score": 0.9983079526226735,
+            "support": 295.0
+          },
+          "accuracy": 0.9989733059548255,
+          "macro avg": {
+            "precision": 0.9983108108108107,
+            "recall": 0.9992636229749632,
+            "f1-score": 0.9987855164734591,
+            "support": 974.0
+          },
+          "weighted avg": {
+            "precision": 0.9989767745157888,
+            "recall": 0.9989733059548255,
+            "f1-score": 0.9989737962667873,
+            "support": 974.0
+          }
+        },
+        "rows": 974
+      },
+      "val": {
+        "accuracy": 1.0,
+        "report": {
+          "event_report": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 154.0
+          },
+          "not_event_report": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 75.0
+          },
+          "accuracy": 1.0,
+          "macro avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 229.0
+          },
+          "weighted avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 229.0
+          }
+        },
+        "rows": 229
+      },
+      "test": {
+        "accuracy": 0.9959514170040485,
+        "report": {
+          "event_report": {
+            "precision": 1.0,
+            "recall": 0.9945054945054945,
+            "f1-score": 0.9972451790633609,
+            "support": 182.0
+          },
+          "not_event_report": {
+            "precision": 0.9848484848484849,
+            "recall": 1.0,
+            "f1-score": 0.9923664122137404,
+            "support": 65.0
+          },
+          "accuracy": 0.9959514170040485,
+          "macro avg": {
+            "precision": 0.9924242424242424,
+            "recall": 0.9972527472527473,
+            "f1-score": 0.9948057956385506,
+            "support": 247.0
+          },
+          "weighted avg": {
+            "precision": 0.9960127591706539,
+            "recall": 0.9959514170040485,
+            "f1-score": 0.9959612930503028,
+            "support": 247.0
+          }
+        },
+        "rows": 247
+      }
+    }
+  }
+}
