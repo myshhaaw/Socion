@@ -19,7 +19,9 @@ def build_features(reports):
     results=d.text.map(extract)
     d['hash']=results.map(lambda r:r['record_hash'])
     # Count distinct reports, not distinct real-world events.
-    d=d.drop_duplicates(['state','hash'])
+    # Select the earliest publication irrespective of input order: a later duplicate
+    # must never suppress a report that was available in an earlier week.
+    d=d.sort_values('published_at', kind='stable').drop_duplicates(['state','hash'])
     results=d.text.map(extract)
     d['week']=d.published_at.dt.normalize()-pd.to_timedelta((d.published_at.dt.weekday-5)%7,unit='D')
     d['text_reports']=results.map(lambda r:int(r['relevance']=='event_report'))

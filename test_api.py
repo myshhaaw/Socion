@@ -27,6 +27,16 @@ def test_health():
     assert result["dataset_available"] is True
     assert result["latest_feature_date"] == "2023-12-23"
 
+def test_load_model_accepts_local_artifact_without_original(monkeypatch,tmp_path):
+    from src.api import main
+    local=tmp_path/'local.joblib'
+    import joblib
+    joblib.dump({'fixture':True},local)
+    monkeypatch.setattr(main,'MODEL_PATH',tmp_path/'missing.joblib')
+    monkeypatch.setattr(main,'LOCAL_MODEL_PATH',local)
+    monkeypatch.setattr(main,'model',None)
+    assert main.load_model()=={'fixture':True}
+
 def test_prediction():
     data = {
         "state": "delhi",

@@ -1,0 +1,13 @@
+{
+  "artifacts/synthetic_trigger/metrics.json": "1418a95b9a08d2cc4670206689794381955ea679a56ec2761b2bbc1123824dd3",
+  "artifacts/synthetic_trigger/transformer.pt": "b93fc4cc0c9e403e9aee17d451ef34fc826adee647f1e0170346a2054bbb382a",
+  "reports/synthetic_multiseed/seed123/metrics.json": "f4b820b7d83fd96413f32d9027d16ddbbd8e7f9f2177d581fce396ab9e12b989",
+  "reports/synthetic_multiseed/seed123/model_seed123_lr5e-05.pt": "ed8e8678ae0a711430b5ae64b567568aafd14844f6d8179de2c22b325ba33116",
+  "reports/synthetic_multiseed/seed123/split_manifest.json": "768835e4100097d9bb92fd669756d67d883945cdefbc615eedda65cc6fd8c62c",
+  "reports/synthetic_multiseed/seed42/metrics.json": "b791ab901799e00c389d3301a897bfbe4ff472fbb2e5266a843503a03cc43659",
+  "reports/synthetic_multiseed/seed42/model_seed42_lr5e-05.pt": "73967c2198dba426822fffa0544bd6fc4d64b9b72be43c7002fad4bc32c97764",
+  "reports/synthetic_multiseed/seed42/split_manifest.json": "87f3f5b9440835720dfef36ff0e79e084ccc44c17d89e9ab329e3b9d8dc8f444",
+  "reports/synthetic_multiseed/seed7/metrics.json": "1cb37226484d437035e9d63eec5243bf5a4bb2a5a589d0b18e3825c426ba0dac",
+  "reports/synthetic_multiseed/seed7/model_seed7_lr5e-05.pt": "788a40e0c78b8808f45bdb3097089f8ccd954a33851e7a855b2e5d8c60339307",
+  "reports/synthetic_multiseed/seed7/split_manifest.json": "f4d3262319de1385fe302652976a45d88c4341a94888bf26dbad9f1465904990"
+}

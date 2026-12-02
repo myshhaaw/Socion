@@ -13,9 +13,9 @@ from src.extraction.bridge import build_features
 
 ROOT=Path(__file__).parent
 st.set_page_config(page_title='Socion · Research workspace',layout='wide')
-st.markdown('<style>.stApp{background:#FAFAF7;color:#24312D} h1,h2,h3{font-family:Georgia,serif} .block-container{padding-top:2rem;max-width:1250px} [data-testid="stMetric"]{background:#EDF1EA;padding:16px;border-radius:4px}</style>',unsafe_allow_html=True)
+st.markdown('''<style>.stApp{background:#fafbf9;color:#25342f} [data-testid=stSidebar]{background:#f0f4ef} h1,h2,h3{font-family:Georgia,serif;color:#25342f} .block-container{padding-top:2rem;max-width:1180px} [data-testid=stMetric]{background:#f0f5f0;padding:16px;border-radius:8px} .stButton button{border-radius:7px} </style>''',unsafe_allow_html=True)
 st.title('Socion')
-st.caption('PUBLIC REPORTS / STRUCTURED EVIDENCE / HISTORICAL EVALUATION')
+st.caption('Offline research workspace · Synthetic extraction and retrospective historical analysis')
 page=st.sidebar.radio('Research workspace',['Analyze report','Batch analysis','Review annotations','Historical replay','Experiments','Data & methods'])
 st.sidebar.caption(f'Extraction {VERSION} · provisional rules')
 model_options=['Evidence rules']+[p.stem for p in (ROOT/'artifacts/extraction').glob('*.joblib')]
@@ -23,11 +23,15 @@ selected_model=st.sidebar.selectbox('Relevance model',model_options)
 def analyze(text):
     r=extract(text)
     if selected_model!='Evidence rules':
+        rule_relevance=r['relevance']
         bundle=joblib.load(ROOT/'artifacts/extraction'/f'{selected_model}.joblib')
         m=bundle['model']; probabilities=m.predict_proba([text])[0]; index=int(probabilities.argmax())
         r['relevance']=str(m.classes_[index]) if probabilities[index]>=.7 else 'uncertain'
         r['confidence']=float(probabilities[index]); r['model_version']=bundle['metadata']['version']
         r['confidence_note']='Uncalibrated classifier score; spans and arguments supplied by separate evidence rules.'
+        r['evidence_rule_relevance']=rule_relevance
+        if r['relevance']!=rule_relevance:
+            r['review_reasons'].append('Classifier and evidence rules disagree; event details come from the rules.')
         r['reported_occurrence']=r['relevance']=='event_report' and r['event_status'] in ('ongoing','historical')
     return r
 st.sidebar.caption('Historical research. A report describes a claim; model output does not verify it.')
@@ -46,20 +50,49 @@ def highlight(text,spans):
     return html.escape(text[:a])+'<mark style="background:#E1EBCB">'+html.escape(text[a:b])+'</mark>'+html.escape(text[b:])
 
 if page=='Analyze report':
-    st.subheader('Read the report. Inspect the evidence.')
+    st.subheader('Analyze text')
+    st.caption('Explore candidate evidence in a single text. Review every result before drawing conclusions.')
+    trigger_choice=st.selectbox('Trigger evidence source',['Evidence rules','Synthetic BERT-tiny'],help='The transformer is an experimental trigger model trained only on synthetic text.')
+    argument_choice=st.selectbox('Argument evidence source',['Evidence rules','Synthetic BERT-tiny arguments'],help='Experimental model trained on generated actor, location, time and cause spans.')
+    if argument_choice=='Synthetic BERT-tiny arguments':
+        st.warning('Synthetic argument spans can appear in non-event text. This model does not link arguments to individual events; review all spans.')
     text=st.text_area('Public report text',height=160)
     if st.button('Extract event information',type='primary'):
         if not text.strip(): st.error('Enter a report first.')
         else:
-            r=analyze(text); st.session_state['last_report']={'text':text,**r}
+            r=analyze(text)
+            if trigger_choice=='Synthetic BERT-tiny':
+                try:
+                    from src.extraction.synthetic_transformer import extract_triggers
+                    checkpoint=ROOT/'reports/synthetic_multiseed/seed42/model_seed42_lr5e-05.pt'
+                    prediction=extract_triggers(text,checkpoint)
+                    r['spans']=[s for s in r['spans'] if s['role']!='trigger']+prediction['spans']
+                    r['trigger_model']=prediction['model']; r['trigger_model_synthetic_only']=True
+                except Exception as exc:
+                    st.error(f'Trigger model unavailable: {exc}'); st.stop()
+            else: r['trigger_model']='evidence rules'
+            if argument_choice=='Synthetic BERT-tiny arguments':
+                try:
+                    from src.extraction.synthetic_arguments import extract_arguments
+                    args=extract_arguments(text,ROOT/'reports/synthetic_arguments/argument_model.pt')
+                    r['spans']=[s for s in r['spans'] if s['role'] not in ('actor','location','time','cause')]+args['spans']
+                    r['argument_model']='synthetic BERT-tiny'; r['argument_model_synthetic_only']=True
+                except Exception as exc:
+                    st.error(f'Argument model unavailable: {exc}'); st.stop()
+            else: r['argument_model']='evidence rules'
+            r['span_status']='unvalidated_candidate'; r['event_association']='not established'; r['human_reviewed']=False
+            st.session_state['last_report']={'text':text,**r}
     if 'last_report' in st.session_state:
         r=st.session_state.last_report
         cols=st.columns(3)
         for c,k in zip(cols,['relevance','event_type','event_status']): c.metric(k.replace('_',' ').title(),r[k])
+        st.markdown('#### Candidate evidence spans')
+        st.caption('Unvalidated text matches, not verified event arguments. No spans are linked to individual events. Negative or ambiguous inputs may still produce candidates.')
         st.markdown(highlight(r['text'],r['spans']),unsafe_allow_html=True)
         st.dataframe(pd.DataFrame(r['spans']),hide_index=True)
-        st.write({k:r[k] for k in ['location','event_time','actor','target','scale']})
-        st.caption(r['confidence_note']); st.write('Review reasons:',r['review_reasons'] or ['Routine human review pending'])
+        with st.expander('Rule-derived summary · requires review'):
+            st.write({k:r[k] for k in ['location','event_time','actor','target','scale']})
+        st.caption(r['confidence_note']); st.caption(f"Trigger source: {r.get('trigger_model','evidence rules')}; argument span source: {r.get('argument_model','evidence rules')}. Summary fields remain rule-derived. Synthetic model outputs are experimental."); st.write('Review reasons:',r['review_reasons'] or ['Routine human review pending'])
         st.download_button('Download structured result',json.dumps(r,indent=2),'socion_report.json')
 
 elif page=='Batch analysis':
@@ -128,7 +161,8 @@ elif page=='Historical replay':
     except Exception as e: st.error(f'Historical artifacts unavailable: {e}')
 
 elif page=='Experiments':
-    st.subheader('Compare evidence across experiments')
+    st.subheader('Experiment results')
+    st.caption('Historical forecasting and synthetic extraction use different data, tasks, splits, and metrics; compare only results within the same experiment.')
     p=ROOT/'reports/research/comparison.json'
     if p.exists():
         r=json.loads(p.read_text()); table=[]
@@ -140,6 +174,27 @@ elif page=='Experiments':
         failures=ROOT/'reports/research/failure_examples.csv'
         if failures.exists(): st.dataframe(pd.read_csv(failures).head(100))
     else: st.info('Run python -m src.research.evaluate to generate reproducible comparisons.')
+    synthetic=ROOT/'reports/synthetic_multiseed/seed42/metrics.json'
+    if synthetic.exists():
+        with st.expander('Synthetic trigger benchmark · grouped validation'):
+            sr=json.loads(synthetic.read_text(encoding='utf-8'))
+            selected=max(sr['transformers']['5e-05'],key=lambda h:h['validation']['f1'])
+            st.caption('Generator labels; validation-selected checkpoint. These results do not measure real-world performance.')
+            st.json({'seed':sr['seed'],'validation_rows':sr['validation_rows'],'split_method':sr['split_method'],
+                     'transformer_epoch':selected['epoch'],'transformer_validation':selected['validation'],
+                     'tfidf_validation':sr['tfidf_validation']})
+    argument_metrics=ROOT/'reports/synthetic_arguments/metrics.json'
+    if argument_metrics.exists():
+        with st.expander('Synthetic argument candidates · held-out generated templates'):
+            ar=json.loads(argument_metrics.read_text(encoding='utf-8'))
+            st.caption('Generated annotations, 120 test sentences; simple templates and shared vocabulary. No real-world claims or event-link evaluation.')
+            st.dataframe(pd.DataFrame([{'role':role,**{k:v for k,v in metric.items() if k in ('precision','recall','f1')}} for role,metric in ar['test'].items()]),hide_index=True)
+    historical=ROOT/'artifacts/forecasting/all_models_fair_comparison.json'
+    if historical.exists():
+        with st.expander('Historical forecasting · separate retrospective experiment'):
+            hr=json.loads(historical.read_text(encoding='utf-8'))
+            st.caption('Historical state-week data; 1,440 comparison rows. These results are separate from synthetic extraction.')
+            st.dataframe(pd.DataFrame([{'model':name,'precision':v.get('test_precision'),'recall':v.get('test_recall'),'f1':v.get('test_f1')} for name,v in hr.items()]),hide_index=True)
     st.caption('Neural model comparisons and previous ablations are documented in docs/VALIDATION_REPORT.md. Text-feature benefit remains unmeasured until publication-dated reports are linked.')
 
 else:

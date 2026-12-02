@@ -1,0 +1,7 @@
+transformers>=4.46,<5
+datasets>=3,<5
+accelerate>=1,<2
+seqeval>=1.2,<2
+torch>=2.5,<3
+scikit-learn>=1.6,<2
+pandas>=2.2,<3

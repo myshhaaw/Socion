@@ -43,7 +43,7 @@ def load_model():
     global model
 
     if model is None:
-        if not MODEL_PATH.exists():
+        if not LOCAL_MODEL_PATH.exists() and not MODEL_PATH.exists():
             raise FileNotFoundError("Forecasting model not found")
 
         model = joblib.load(LOCAL_MODEL_PATH if LOCAL_MODEL_PATH.exists() else MODEL_PATH)

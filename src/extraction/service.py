@@ -17,7 +17,8 @@ PLACES = ['Uttar Pradesh','West Bengal','Tamil Nadu','Jammu and Kashmir','Madhya
 TIME = r'\b(?:\d{4}-\d{2}-\d{2}|yesterday|today|tomorrow|last week|next week|on (?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday))\b'
 
 def extract(text):
-    text = str(text or '').strip()
+    # Preserve original character positions for review and gold-span evaluation.
+    text = str(text or '')
     spans = []
     def add(role, match):
         if match:

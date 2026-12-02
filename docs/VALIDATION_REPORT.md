@@ -114,3 +114,9 @@ From the repository root, with the dependencies installed and the processed data
     python -m pytest tests/test_validation.py -v          # tests
 
 `requirements.txt` was generated on Windows (UTF-16, with Windows-only packages such as `pywinpty`). On macOS, convert it to UTF-8 and remove Windows-only lines before installing, and install `torch` separately if it is not listed. Skip `compare_all_models` unless you intend to regenerate that file.
+
+## Chronological and baseline verification
+
+The processed rows are checked against the configured split boundaries, including the full next-week target end date. The sequence builder only accepts twelve consecutive weeks within each split. The saved GRU, LSTM, twelve-week persistence and state-only logistic results each report 1,440 test samples; the historical validation report states that these are matched endpoints, while saved aggregate summaries alone do not independently prove row identity. Positive cases comprise 1,173 of those rows. The GRU's F1 is 0.9417, LSTM 0.9397, persistence 0.9407 and state-only logistic 0.9404. These are point estimates from one test year, not evidence of an operational early-warning advantage.
+
+Event dates and revised aggregate records do not establish when information was first available at a forecast cutoff. Neither data extraction nor chronological event-date splits establish publication or revision-time validity. The retrospective historical component is separate from synthetic candidate span extraction; candidates are not validated events or linked event arguments.
