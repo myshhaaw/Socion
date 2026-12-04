@@ -4,7 +4,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
 
-DATA_PATH = ROOT / "data" / "processed" / "forecasting_dataset_sample.csv"
+DATA_PATH = ROOT / "data" / "processed" / "forecasting_dataset.csv"
 
 FEATURES = [
     "acled_1w",
@@ -36,7 +36,7 @@ def prepare_data():
     if df["target"].isna().any():
         raise ValueError("Missing target values found")
 
-    X = df[FEATURES].copy()
+    X = df[FEATURES + ["week"]].copy()
     y = df["target"].astype(int)
 
     train = df["split"] == "train"
